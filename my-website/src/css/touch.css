@@ -1,0 +1,342 @@
+/* Touch-Friendly Styles for Mobile Users */
+
+/* Minimum touch target size */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px;
+}
+
+/* Increase touch target size for buttons */
+.btn-touch {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Larger touch targets for navigation */
+.nav-item-touch {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 14px;
+  margin: 2px 0;
+}
+
+/* Touch-friendly sidebar */
+.sidebar-touch {
+  min-width: 280px;
+  padding: 16px;
+}
+
+.sidebar-touch .nav-item {
+  min-height: 44px;
+  padding: 12px 16px;
+  margin: 4px 0;
+  border-radius: 8px;
+}
+
+/* Touch-friendly buttons in various contexts */
+.button-large {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 14px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Spacing for touch interfaces */
+.touch-spacing {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Touch-friendly form elements */
+.form-control-touch {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Larger hit areas for interactive elements */
+.interactive-touch {
+  position: relative;
+  padding: 12px;
+  margin: 4px 0;
+  border-radius: 8px;
+}
+
+.interactive-touch::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  left: -8px;
+  z-index: -1;
+}
+
+/* Touch-friendly dropdowns */
+.dropdown-touch {
+  min-height: 44px;
+}
+
+.dropdown-touch button {
+  min-height: 44px;
+  padding: 12px 16px;
+  width: 100%;
+}
+
+.dropdown-touch .dropdown-menu {
+  min-width: 200px;
+  padding: 8px 0;
+}
+
+.dropdown-touch .dropdown-item {
+  padding: 12px 16px;
+  min-height: 44px;
+}
+
+/* Touch-friendly toggle switches */
+.toggle-touch {
+  min-height: 44px;
+  min-width: 74px; /* Standard toggle size + padding */
+  padding: 12px;
+}
+
+.toggle-touch input[type="checkbox"] {
+  width: 50px;
+  height: 30px;
+}
+
+.toggle-touch input[type="checkbox"]:checked::after {
+  transform: translateX(20px);
+}
+
+/* Touch-friendly cards */
+.card-touch {
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+}
+
+.card-touch .card-content {
+  padding: 12px;
+}
+
+/* Touch-friendly navigation links */
+.nav-link-touch {
+  padding: 12px 16px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+/* Touch-friendly icons */
+.icon-touch {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Touch-friendly search */
+.search-touch {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+}
+
+.search-touch input {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.search-touch button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+}
+
+/* Touch-friendly progress indicators */
+.progress-touch {
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-touch .progress-bar {
+  min-height: 8px;
+  height: 100%;
+}
+
+/* Touch-friendly tabs */
+.tab-touch {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Touch-friendly modal */
+.modal-touch {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.modal-touch .modal-header {
+  padding: 16px 16px 0;
+}
+
+.modal-touch .modal-body {
+  padding: 16px;
+}
+
+.modal-touch .modal-footer {
+  padding: 16px 16px 16px;
+}
+
+/* Touch-friendly tooltips */
+.tooltip-touch {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Touch-friendly pagination */
+.pagination-touch .page-link {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Touch-friendly footer */
+.footer-touch {
+  padding: 16px 0;
+}
+
+.footer-touch .footer-link {
+  padding: 12px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+/* Responsive touch styles */
+@media (min-width: 768px) {
+  /* Slightly smaller touch targets on tablets */
+  .touch-target,
+  .btn-touch,
+  .nav-item-touch,
+  .button-large,
+  .form-control-touch,
+  .interactive-touch,
+  .dropdown-touch,
+  .toggle-touch,
+  .card-touch,
+  .nav-link-touch,
+  .icon-touch,
+  .search-touch,
+  .tab-touch,
+  .footer-touch .footer-link {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
+/* Prevent accidental zooming on input focus */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Increase tap targets on mobile */
+@media (max-width: 767.98px) {
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  .clickable,
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Increase spacing between touch targets */
+  .touch-row {
+    margin-bottom: 8px;
+  }
+
+  .touch-row:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Visual feedback for touch interactions */
+.touch-active:active,
+.touch-active:focus {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Ensure touch targets don't overlap */
+.touch-isolated {
+  position: relative;
+  z-index: 1;
+}
+
+.touch-isolated + .touch-isolated {
+  margin-top: 4px;
+}
+
+/* Touch-friendly links */
+.link-touch {
+  padding: 12px;
+  margin: 2px 0;
+  border-radius: 8px;
+  display: block;
+  text-decoration: none;
+}
+
+/* Touch-friendly menu items */
+.menu-item-touch {
+  padding: 12px 16px;
+  min-height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Touch-friendly accordion */
+.accordion-touch .accordion-button {
+  min-height: 48px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+}
+
+.accordion-touch .accordion-body {
+  padding: 16px;
+}

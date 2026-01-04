@@ -1,0 +1,134 @@
+openapi: 3.0.0
+info:
+  title: Robot Control API
+  description: API for controlling humanoid robots in simulation and on real hardware
+  version: 1.0.0
+paths:
+  /api/v1/robot/move:
+    post:
+      summary: Send movement command to robot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                joint_positions:
+                  type: object
+                  description: Target positions for robot joints
+                  additionalProperties:
+                    type: number
+                velocity:
+                  type: number
+                  description: Movement velocity (0.0 to 1.0)
+                duration:
+                  type: number
+                  description: Movement duration in seconds
+      responses:
+        '200':
+          description: Movement command accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  execution_id:
+                    type: string
+                    description: Unique ID for tracking command execution
+        '400':
+          description: Invalid command parameters
+        '500':
+          description: Robot execution error
+
+  /api/v1/robot/sensors:
+    get:
+      summary: Get current sensor readings from robot
+      responses:
+        '200':
+          description: Current sensor readings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lidar:
+                    type: array
+                    items:
+                      type: number
+                    description: LiDAR distance readings
+                  imu:
+                    type: object
+                    properties:
+                      orientation:
+                        type: object
+                        properties:
+                          x: { type: number }
+                          y: { type: number }
+                          z: { type: number }
+                          w: { type: number }
+                      angular_velocity:
+                        type: object
+                        properties:
+                          x: { type: number }
+                          y: { type: number }
+                          z: { type: number }
+                      linear_acceleration:
+                        type: object
+                        properties:
+                          x: { type: number }
+                          y: { type: number }
+                          z: { type: number }
+                  camera:
+                    type: object
+                    properties:
+                      rgb_image:
+                        type: string
+                        description: Base64 encoded RGB image
+                      depth_image:
+                        type: string
+                        description: Base64 encoded depth image
+        '500':
+          description: Sensor reading error
+
+  /api/v1/robot/voice-command:
+    post:
+      summary: Process voice command and execute action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                audio_data:
+                  type: string
+                  description: Base64 encoded audio data
+                language:
+                  type: string
+                  description: Language code (default: en-US)
+      responses:
+        '200':
+          description: Command processed and action executed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  recognized_text:
+                    type: string
+                    description: Text recognized from voice command
+                  planned_action:
+                    type: string
+                    description: Action planned based on recognized text
+                  execution_status:
+                    type: string
+                    description: Status of action execution
+        '400':
+          description: Invalid audio data or unrecognized command
+        '500':
+          description: Voice processing or execution error

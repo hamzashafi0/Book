@@ -1,0 +1,241 @@
+/* Mobile-First Layout Styles */
+
+/* Base styles for mobile */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Content area layout */
+.content-area {
+  flex: 1;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* Grid layouts - mobile first */
+.grid-container {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Single column by default for mobile */
+.grid-single {
+  grid-template-columns: 1fr;
+}
+
+/* Two columns on medium screens and above */
+@media (min-width: 768px) {
+  .grid-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Three columns on large screens and above */
+@media (min-width: 1024px) {
+  .grid-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Four columns on extra large screens */
+@media (min-width: 1280px) {
+  .grid-four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Responsive sidebar layout */
+.sidebar-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-layout {
+    flex-direction: row;
+  }
+
+  .sidebar-layout > .content {
+    flex: 1;
+  }
+
+  .sidebar-layout > .sidebar {
+    width: 300px;
+    margin-left: 2rem;
+  }
+}
+
+/* Card layout - mobile first */
+.card-container {
+  background: var(--ifm-background-surface-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-content {
+  padding: var(--card-padding);
+}
+
+/* Responsive padding and margins */
+.responsive-padding {
+  padding: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .responsive-padding {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-padding {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* Full-width sections with constrained content */
+.full-width-container {
+  width: 100%;
+}
+
+.full-width-container .container {
+  max-width: var(--container-max-width);
+}
+
+/* Responsive typography spacing */
+.section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .section {
+    margin-bottom: var(--spacing-4xl);
+  }
+}
+
+/* Responsive spacing for elements */
+.responsive-gap {
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .responsive-gap {
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Flexible container that adapts to content */
+.flexible-container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding-mobile);
+  padding-right: var(--container-padding-mobile);
+}
+
+@media (min-width: 640px) {
+  .flexible-container {
+    padding-left: var(--container-padding-desktop);
+    padding-right: var(--container-padding-desktop);
+  }
+}
+
+/* Responsive button container */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .button-group {
+    flex-direction: row;
+    gap: var(--spacing-md);
+  }
+}
+
+/* Responsive navigation */
+.nav-container {
+  width: 100%;
+  background: var(--ifm-background-surface-color);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+/* Footer layout */
+.footer-container {
+  margin-top: auto;
+  padding-top: var(--spacing-2xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+/* Responsive embed containers (for videos, iframes) */
+.embed-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.embed-container iframe,
+.embed-container object,
+.embed-container embed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Utility class for responsive images */
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive table container */
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive list styles */
+.list-responsive {
+  padding-left: var(--spacing-md);
+}
+
+.list-responsive li {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Responsive form layout */
+.form-container {
+  width: 100%;
+}
+
+.form-field {
+  margin-bottom: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .form-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .form-field {
+    margin-bottom: var(--spacing-lg);
+  }
+}

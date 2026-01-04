@@ -1,0 +1,241 @@
+/* Interactive Element States */
+
+/* Hover states */
+.hover\:bg-primary:hover {
+  background-color: var(--ifm-color-primary);
+}
+
+.hover\:bg-primary-dark:hover {
+  background-color: var(--ifm-color-primary-dark);
+}
+
+.hover\:bg-gray-100:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.hover\:bg-gray-200:hover {
+  background-color: var(--ifm-color-emphasis-200);
+}
+
+.hover\:text-primary:hover {
+  color: var(--ifm-color-primary);
+}
+
+.hover\:opacity-90:hover {
+  opacity: 0.9;
+}
+
+.hover\:opacity-75:hover {
+  opacity: 0.75;
+}
+
+/* Focus states */
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lighter);
+}
+
+.focus\:ring-primary:focus {
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lighter);
+}
+
+.focus\:ring-offset-2:focus {
+  box-shadow: 0 0 0 2px var(--ifm-background-surface-color), 0 0 0 4px var(--ifm-color-primary-lighter);
+}
+
+/* Active states */
+.active\:bg-primary:active {
+  background-color: var(--ifm-color-primary-darker);
+}
+
+.active\:transform-none:active {
+  transform: none;
+}
+
+.active\:scale-95:active {
+  transform: scale(0.95);
+}
+
+/* Disabled states */
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}
+
+.disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+}
+
+/* Focus-visible for better accessibility */
+.focus-visible\:outline-none:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus-visible\:ring-2:focus-visible {
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lighter);
+}
+
+/* Button states */
+.btn {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  transition-duration: 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease-in-out;
+}
+
+.btn:focus {
+  outline: 2px solid var(--ifm-color-primary-lighter);
+  outline-offset: 2px;
+}
+
+/* Card states */
+.card-container {
+  transition: all 0.3s ease;
+}
+
+.card-container:hover {
+  transition-duration: 0.2s;
+}
+
+.card-container:active {
+  transform: scale(0.99);
+}
+
+/* Link states */
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.link-underline:hover {
+  text-decoration-color: transparent;
+}
+
+/* Input states */
+.input-focus {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-focus:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.1);
+  outline: none;
+}
+
+/* Custom state classes */
+.state-loading {
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.state-error {
+  border-color: var(--ifm-color-danger) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.state-success {
+  border-color: var(--ifm-color-success) !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+/* Animation for interactive elements */
+.interactive-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+.transition-all {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-colors {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.transition-opacity {
+  transition: opacity 0.2s ease;
+}
+
+.transition-transform {
+  transition: transform 0.2s ease;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .transition-all,
+  .transition-colors,
+  .transition-opacity,
+  .transition-transform,
+  .btn,
+  .card-container {
+    transition: none;
+  }
+
+  .interactive-pulse {
+    animation: none;
+  }
+}
+
+/* Hover effects for touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover\:shadow-lg:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .hover\:-translate-y-0\.5:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Focus-within for container elements */
+.focus-within\:ring-2:focus-within {
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lighter);
+}
+
+.focus-within\:ring-offset-2:focus-within {
+  box-shadow: 0 0 0 2px var(--ifm-background-surface-color), 0 0 0 4px var(--ifm-color-primary-lighter);
+}
+
+/* Group hover effects */
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1;
+}
+
+.group:hover .group-hover\:opacity-0 {
+  opacity: 0;
+}
+
+/* Selection states */
+::selection {
+  background-color: var(--ifm-color-primary-lighter);
+  color: var(--ifm-color-content-inverse);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

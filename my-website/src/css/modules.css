@@ -1,0 +1,132 @@
+/* Module Card Styles */
+
+.module-card {
+  background: var(--ifm-background-surface-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.module-card-content {
+  padding: var(--card-padding);
+}
+
+.module-card-icon {
+  font-size: 1.5rem;
+  margin-right: 0.75rem;
+}
+
+.module-card-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-font-color-base);
+}
+
+.module-card-description {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.module-card-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+/* Module grid layout */
+.module-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .module-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Completed module indicator */
+.module-completed {
+  position: relative;
+}
+
+.module-completed::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: #10b981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+}
+
+.module-completed::after {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: #10b981;
+  border-radius: 50%;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* Locked module indicator */
+.module-locked {
+  opacity: 0.6;
+}
+
+.module-locked .module-card-title,
+.module-locked .module-card-description {
+  opacity: 0.8;
+}
+
+/* Interactive states for modules */
+.module-card-interactive {
+  cursor: pointer;
+}
+
+.module-card-interactive:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.module-card-interactive:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 639px) {
+  .module-card-content {
+    padding: 1rem;
+  }
+
+  .module-card-title {
+    font-size: 1rem;
+  }
+}

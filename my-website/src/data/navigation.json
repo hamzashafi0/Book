@@ -1,0 +1,127 @@
+{
+  "navigationId": "physical-ai-book-nav",
+  "modules": [
+    {
+      "moduleId": "module-intro",
+      "title": "Introduction to Physical AI",
+      "icon": "FaBrain",
+      "sections": [
+        {
+          "sectionId": "intro-overview",
+          "title": "Overview",
+          "path": "/docs/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "intro-concepts",
+          "title": "Key Concepts",
+          "path": "/docs/concepts",
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "moduleId": "module-ros",
+      "title": "ROS 2 Architecture",
+      "icon": "SiRobotframework",
+      "sections": [
+        {
+          "sectionId": "ros-intro",
+          "title": "ROS 2 Basics",
+          "path": "/docs/ros/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "ros-nodes",
+          "title": "Nodes and Communication",
+          "path": "/docs/ros/nodes",
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "moduleId": "module-simulation",
+      "title": "Simulation-First Development",
+      "icon": "FaGlobe",
+      "sections": [
+        {
+          "sectionId": "sim-intro",
+          "title": "Gazebo Simulation",
+          "path": "/docs/simulation/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "sim-physics",
+          "title": "Physics Simulation",
+          "path": "/docs/simulation/physics",
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "moduleId": "module-isaac",
+      "title": "NVIDIA Isaac Platform",
+      "icon": "SiNvidia",
+      "sections": [
+        {
+          "sectionId": "isaac-intro",
+          "title": "Isaac Sim Basics",
+          "path": "/docs/isaac/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "isaac-perception",
+          "title": "Perception Systems",
+          "path": "/docs/isaac/perception",
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "moduleId": "module-vla",
+      "title": "Vision-Language-Action Pipeline",
+      "icon": "FaEye",
+      "sections": [
+        {
+          "sectionId": "vla-intro",
+          "title": "VLA Concepts",
+          "path": "/docs/vla/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "vla-implementation",
+          "title": "Implementation",
+          "path": "/docs/vla/implementation",
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "moduleId": "module-edge",
+      "title": "Edge Deployment",
+      "icon": "FaMicrochip",
+      "sections": [
+        {
+          "sectionId": "edge-intro",
+          "title": "Edge Computing",
+          "path": "/docs/edge/intro",
+          "isCompleted": false
+        },
+        {
+          "sectionId": "edge-jetson",
+          "title": "Jetson Platform",
+          "path": "/docs/edge/jetson",
+          "isCompleted": false
+        }
+      ]
+    }
+  ],
+  "searchIndex": {
+    "enabled": true,
+    "searchPlaceholder": "Search the book..."
+  },
+  "breadcrumbConfig": {
+    "showBreadcrumbs": true,
+    "separator": "/"
+  }
+}

@@ -15,15 +15,15 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'https://your-organization.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/book-01/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'your-organization', // Usually your GitHub org/user name.
+  projectName: 'book-01', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -62,11 +62,22 @@ const config: Config = {
           onUntruncatedBlogPosts: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: [
+            './src/css/custom.css',
+            './src/css/tailwind.css',
+            './src/css/typography.css',
+            './src/css/spacing.css',
+            './src/css/layout.css',
+            './src/css/accessibility.css',
+            './src/css/touch.css',
+            './src/css/modules.css',
+            './src/css/states.css',
+          ],
         },
       } satisfies Preset.Options,
     ],
   ],
+
 
   themeConfig: {
     // Replace with your project's social card

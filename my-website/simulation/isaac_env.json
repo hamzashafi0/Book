@@ -1,0 +1,157 @@
+{
+  "simulation": {
+    "name": "Humanoid Robotics Environment",
+    "description": "Photorealistic simulation environment for humanoid robot testing and synthetic data generation",
+    "version": "1.0.0",
+    "author": "Physical AI & Humanoid Robotics Course",
+    "stage_units_in_meters": 1.0
+  },
+  "environment": {
+    "scene": {
+      "usd_path": "/Isaac/Environments/Simple_Room/simple_room.usd",
+      "position": [0, 0, 0],
+      "orientation": [0, 0, 0, 1]
+    },
+    "lighting": {
+      "type": "dome",
+      "color": [0.2, 0.2, 0.2],
+      "intensity": 3000,
+      "enabled": true
+    },
+    "physics": {
+      "gravity": [0, 0, -9.81],
+      "solver_type": "TGS",
+      "min_position_iteration_count": 1,
+      "max_position_iteration_count": 8,
+      "min_velocity_iteration_count": 1,
+      "max_velocity_iteration_count": 4,
+      "default_buffer_size_multiplier": 64,
+      "bounce_threshold_velocity": 0.5,
+      "friction_correlation_distance": 0.001,
+      "ccd_max_passes": 10,
+      "ccd_threshold": 0.001
+    }
+  },
+  "robot": {
+    "usd_path": "/path/to/humanoid_robot.usd",
+    "position": [0.0, 0.0, 1.0],
+    "orientation": [0, 0, 0, 1],
+    "default_joints": {
+      "left_shoulder": 0.0,
+      "left_elbow": 0.0,
+      "right_shoulder": 0.0,
+      "right_elbow": 0.0,
+      "left_hip": 0.0,
+      "left_knee": 0.0,
+      "right_hip": 0.0,
+      "right_knee": 0.0
+    }
+  },
+  "sensors": {
+    "camera": {
+      "enabled": true,
+      "position": [0.1, 0.0, 0.1],
+      "orientation": [0, 0, 0, 1],
+      "resolution": [640, 480],
+      "fov": 60,
+      "sensor_tick": 0.033,
+      "data_types": [
+        "rgb",
+        "depth",
+        "semantic_segmentation",
+        "instance_segmentation"
+      ]
+    },
+    "lidar": {
+      "enabled": true,
+      "position": [0.0, 0.0, 0.2],
+      "orientation": [0, 0, 0, 1],
+      "rotation_frequency": 10,
+      "samples_per_rotation": 720,
+      "max_range": 25.0,
+      "data_types": [
+        "point_cloud",
+        "laserscan"
+      ]
+    },
+    "imu": {
+      "enabled": true,
+      "position": [0.0, 0.0, 0.0],
+      "orientation": [0, 0, 0, 1],
+      "sensor_tick": 0.01,
+      "linear_acceleration_noise_density": 0.0017,
+      "angular_velocity_noise_density": 0.0017
+    }
+  },
+  "synthetic_data_generation": {
+    "domain_randomization": {
+      "enabled": true,
+      "parameters": {
+        "lighting": {
+          "intensity_range": [1000, 5000],
+          "color_temperature_range": [4000, 8000],
+          "position_jitter": [0.5, 0.5, 0.5]
+        },
+        "materials": {
+          "albedo_range": [[0.1, 0.1, 0.1], [1.0, 1.0, 1.0]],
+          "roughness_range": [0.0, 1.0],
+          "metallic_range": [0.0, 0.1]
+        },
+        "objects": {
+          "position_jitter": [0.2, 0.2, 0.1],
+          "rotation_jitter": [0.1, 0.1, 0.1],
+          "scale_range": [0.8, 1.2]
+        }
+      }
+    },
+    "data_output": {
+      "base_path": "/output/synthetic_data",
+      "format": {
+        "rgb": "png",
+        "depth": "npy",
+        "semantic": "png",
+        "annotations": "json"
+      },
+      "naming_convention": {
+        "rgb": "rgb_{:06d}.png",
+        "depth": "depth_{:06d}.npy",
+        "semantic": "semantic_{:06d}.png",
+        "annotations": "annotations_{:06d}.json"
+      }
+    }
+  },
+  "simulation_settings": {
+    "real_time_mode": false,
+    "render_frequency": 60,
+    "physics_frequency": 60,
+    "max_step_size": 0.0167,
+    "sub_steps": 1,
+    "use_gpu_dynamics": true,
+    "enable_scene_query_support": true
+  },
+  "performance": {
+    "multi_gpu": false,
+    "max_gpu_cache_size": 1024,
+    "max_cpu_cache_size": 1024,
+    "enable_usd_caching": true,
+    "usd_cache_size": 64
+  },
+  "extensions": {
+    "enabled": [
+      "omni.isaac.ros2_bridge",
+      "omni.isaac.synthetic_utils",
+      "omni.isaac.range_sensor",
+      "omni.kit.ui_test"
+    ],
+    "disabled": []
+  },
+  "ros_bridge": {
+    "enabled": true,
+    "namespace": "isaac_sim",
+    "use_scene_query_raycast": true,
+    "contact_sensor_timeout": 60,
+    "update_frame_id": "world",
+    "fixed_frame": "map",
+    "topic_prefix": "isaac_sim"
+  }
+}

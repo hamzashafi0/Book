@@ -1,55 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: N/A → 1.0.0 (Initial implementation of Physical AI & Autonomous Humanoid Robotics constitution)
+List of modified principles: N/A (New principles created based on user specification)
+  - I. Physical AI Integration
+  - II. ROS 2 Architecture
+  - III. Simulation-First Development
+  - IV. NVIDIA Isaac AI Platform Integration
+  - V. Vision-Language-Action Pipeline
+  - VI. Edge Deployment Mandate
+Added sections:
+  - Architecture Standards
+  - Development Workflow
+  - Complete governance rules specific to Physical AI project
+Removed sections: N/A (Template replaced with specific constitution)
+Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (to align with new principles)
+  - ✅ .specify/templates/spec-template.md (to align with new scope)
+  - ✅ .specify/templates/tasks-template.md (to reflect new principle-driven tasks)
+  - ⚠ .specify/templates/commands/*.md (verify no outdated references)
+  - ⚠ README.md or docs/quickstart.md (if they reference constitution)
+Follow-up TODOs: None - all placeholders resolved
+-->
+
+# Physical AI & Autonomous Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Physical AI Integration
+Digital AI ko physical robotic body se bridge karna aur real-world physics samajh kar autonomous actions execute karna. Every system must be designed with embodied intelligence in mind, ensuring AI agents can interact with physical environments through ROS 2 controllers and humanoid platforms.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. ROS 2 Architecture
+Robotic Nervous System (ROS 2) forms the backbone of all development. All Python AI agents must connect to ROS 2 controllers using rclpy, with proper node design, topic management, and service implementations following ROS 2 best practices.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Simulation-First Development (NON-NEGOTIABLE)
+Digital Twin Simulation in Gazebo must be the primary development environment. All features must be tested in simulated physics environments (gravity, collision, rigid-body dynamics) before physical deployment, following the red-green-refactor cycle with simulation validation.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. NVIDIA Isaac AI Platform Integration
+All AI systems must leverage NVIDIA Isaac platform capabilities including Isaac Sim on Omniverse, synthetic data generation, and Isaac ROS with Nav2 path planning. Hardware accelerated VSLAM and perception must be utilized for optimal performance.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Vision-Language-Action Pipeline
+Systems must implement complete VLA (Vision-Language-Action) capabilities with Whisper STT voice commands, LLM cognitive planning converting to action sequencing, and robust object detection & manipulation. The capstone autonomous humanoid pipeline must integrate all these components.
 
-### [PRINCIPLE_6_NAME]
+### VI. Edge Deployment Mandate
+All inference systems must run locally on Jetson hardware. Cloud-based control is prohibited due to latency concerns. Trained model weights must be flashed to Jetson for safe, real-time robot control.
 
+## Architecture Standards
 
-[PRINCIPLE__DESCRIPTION]
+The simulation rig must include Intel RealSense D435i with IMU, ReSpeaker USB Mic Array v2.0, 128GB High-Endurance microSD, and optional IMU BNO055 for calibration learning. Training can occur on-prem or cloud, but inference and robot control must be edge-based.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+All modules must follow the established focus areas: Robotic Nervous System (Nodes, Topics, Services, Actions), Digital Twin Simulation (physics, rendering, sensor simulation), NVIDIA Isaac AI Platform (Isaac Sim, synthetic data, path planning), and Vision-Language-Action (voice commands, cognitive planning, object manipulation).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Learning outcomes must include physical AI principles, ROS 2 Python package development, humanoid kinematics, SLAM and sensor fusion, LLM planning to robotic action pipeline, and edge AI deployment.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All implementations must adhere to the deployment mandate: training on-prem or cloud, inference on Jetson, and robot control running locally on Jetson only. Systems must follow the specified architecture using ROS 2, Gazebo, Unity, NVIDIA Isaac, and Jetson Edge technologies. Book output must follow Docusaurus format using Spec-Kit Plus constitution standard and deploy to GitHub Pages.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30
